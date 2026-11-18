@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
       container.classList.remove("multi-columns");
     }
 
-    filteredProjects.forEach((proj, index) => {
+    filteredProjects.forEach((proj) => {
       const card = document.createElement("article");
       card.classList.add("project-card");
       const hasDemoUrl = Boolean(proj.demo && proj.demo !== "#");
@@ -190,9 +190,9 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `;
 
-      setTimeout(() => card.classList.add("show"), index * 150);
-
       container.appendChild(card);
+      // Keep the entrance short and avoid a long stagger that delays cards lower in the grid.
+      requestAnimationFrame(() => card.classList.add("show"));
       card.querySelector(".project-card-open").addEventListener("click", () => openModal(proj.id));
 
       // --- Enlaces dentro de la tarjeta ---
