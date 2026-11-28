@@ -2,8 +2,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("projects-container");
   const tabs = document.querySelectorAll("#tabs .tab");
-  const trainingTabsContainer = document.getElementById("training-tabs");
-  const trainingTabs = document.querySelectorAll("#training-tabs .training-tab");
 
   // ===== Modal elements =====
   const modal = document.getElementById("project-modal");
@@ -56,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const project = projects.find((p) => p.id === projectId);
     if (!project) return;
     const hasDemoUrl = Boolean(project.demo && project.demo !== "#");
-    const showDemoButton = hasDemoUrl || project.tags?.includes("Avanzados");
+    const showDemoButton = hasDemoUrl || project.tags?.includes("Proyectos Profesionales");
 
     lastFocusedElement = document.activeElement;
 
@@ -172,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const card = document.createElement("article");
       card.classList.add("project-card");
       const hasDemoUrl = Boolean(proj.demo && proj.demo !== "#");
-      const showDemoButton = hasDemoUrl || proj.tags?.includes("Avanzados");
+      const showDemoButton = hasDemoUrl || proj.tags?.includes("Proyectos Profesionales");
 
       card.innerHTML = `
         <button class="project-card-open" type="button" aria-label="Ver detalles de ${proj.title}">
@@ -222,35 +220,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // ====================== Tabs ======================
   const availableFilters = [...tabs].map((tab) => tab.dataset.filter);
   let savedFilter = "AWS";
-  let savedTrainingFilter = "Básicos";
   try {
     const storedFilter = localStorage.getItem("selectedTab");
     if (availableFilters.includes(storedFilter)) savedFilter = storedFilter;
-    const storedTrainingFilter = localStorage.getItem("selectedTrainingTab");
-    if (["Básicos", "Avanzados"].includes(storedTrainingFilter)) {
-      savedTrainingFilter = storedTrainingFilter;
-    }
   } catch {
     // El sitio sigue funcionando aunque el navegador bloquee el almacenamiento local.
   }
 
-  function applyFilter(filter, trainingFilter = savedTrainingFilter) {
-    const isTraining = filter === "Formación";
-    trainingTabsContainer.hidden = !isTraining;
-
-    if (isTraining) {
-      renderProjects(projects.filter((project) =>
-        project.tags?.includes("Formación") && project.tags.includes(trainingFilter)
-      ));
-    } else {
-      renderProjects(projects.filter((project) =>
-        project.tags?.includes(filter) || project.plataforma === filter
-      ));
-    }
+  function applyFilter(filter) {
+    renderProjects(projects.filter((project) =>
+      project.tags?.includes(filter) || project.plataforma === filter
+    ));
 
     try {
       localStorage.setItem("selectedTab", filter);
-      localStorage.setItem("selectedTrainingTab", trainingFilter);
     } catch {
       // Los filtros siguen activos durante esta visita aunque no se puedan guardar.
     }
@@ -266,18 +249,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  trainingTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      savedTrainingFilter = tab.dataset.trainingFilter;
-      trainingTabs.forEach((item) => {
-        const isActive = item === tab;
-        item.classList.toggle("active", isActive);
-        item.setAttribute("aria-pressed", String(isActive));
-      });
-      applyFilter("Formación", savedTrainingFilter);
-    });
-  });
-
   tabs.forEach((tab) => {
     const isActive = tab.getAttribute("data-filter") === savedFilter;
     if (isActive) {
@@ -288,11 +259,6 @@ document.addEventListener("DOMContentLoaded", () => {
     tab.setAttribute("aria-pressed", String(isActive));
   });
 
-  trainingTabs.forEach((tab) => {
-    const isActive = tab.dataset.trainingFilter === savedTrainingFilter;
-    tab.classList.toggle("active", isActive);
-    tab.setAttribute("aria-pressed", String(isActive));
-  });
   applyFilter(savedFilter);
 
   // ===== Lightbox =====

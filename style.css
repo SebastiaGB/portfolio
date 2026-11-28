@@ -299,49 +299,6 @@ body {
   color: #fff;
 }
 
-.training-tabs {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.75rem;
-  margin: -0.75rem 0 2rem;
-  flex-wrap: wrap;
-}
-
-.training-tabs[hidden] {
-  display: none;
-}
-
-.training-tabs-label {
-  color: #475569;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.training-tab {
-  padding: 0.45rem 0.9rem;
-  border: 1px solid #93c5fd;
-  border-radius: 999px;
-  background: #eff6ff;
-  color: #1e40af;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.training-tab:hover,
-.training-tab.active {
-  border-color: #1d4ed8;
-  background: #1d4ed8;
-  color: #fff;
-}
-
-.training-tab:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.35);
-  outline-offset: 2px;
-}
-
 /* Grid Proyectos */
 #projects-container {
   display: grid;
