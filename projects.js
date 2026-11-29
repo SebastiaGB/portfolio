@@ -54,7 +54,7 @@ const projects = [
         technologies: ["Terraform", "Docker", "CloudFront", "Cognito", "S3", "ECS Fargate", "ECR", "Elastic Beanstalk", "FastAPI", "React", "PostgreSQL", "Grafana", "CloudWatch", "SNS"],
         tags: ["Proyectos Profesionales"],
         plataforma: "AWS",
-        github: "https://github.com/SebastiaGB/AWS-IoT-Observability-Platform.git",
+        github: "https://github.com/SebastiaGB/AWS-IoT-Observability-Platform/tree/develop",
         demo: null
       }
 ];
