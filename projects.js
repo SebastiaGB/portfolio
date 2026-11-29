@@ -48,13 +48,13 @@ const projects = [
     },
     { id: 5,
         title: "IoT Sensor Gateway & Monitoring Platform",
-        description: "Simulación de sensores IoT, procesamiento en tiempo real y monitorización con Grafana en AWS",
-        details: "Plataforma distribuida para simular sensores de temperatura, humedad y consumo eléctrico. Incluye IoT Gateway en ECS Fargate, API Gateway + Lambdas para procesar datos y almacenarlos en RDS PostgreSQL, y Grafana para visualización y alertas. Infraestructura desplegada completamente con CloudFormation, usando VPC privadas, ECS, ECR, ALB, Secrets Manager e IAM con permisos mínimos.",
+        description: "Plataforma de observabilidad IoT segura y contenerizada para simular una sala de servidores y monitorizar incidencias en AWS",
+        details: "Arquitectura Cloud/DevOps para simular servidores, métricas ambientales e incidencias con un motor Python en ECS Fargate. Integra un frontend React privado mediante S3 y CloudFront, autenticación con Cognito y Lambda@Edge, API FastAPI en Elastic Beanstalk, PostgreSQL privado en Amazon RDS y Grafana OSS para dashboards y alertas. La infraestructura se define con Terraform y se despliega mediante GitHub Actions con OIDC, incorporando observabilidad con CloudWatch y notificaciones SNS.",
         image: "https://SebastiaGB.github.io/portfolio/imagenes/Iot_simulation.jpg",
-        technologies: ["CloudFormation", "Docker", "ECS", "ECR", "API Gateway", "Lambda", "PostgreSQL", "Grafana", "Python", "Prometheus", "SNS"],
+        technologies: ["Terraform", "Docker", "CloudFront", "Cognito", "S3", "ECS Fargate", "ECR", "Elastic Beanstalk", "FastAPI", "React", "PostgreSQL", "Grafana", "CloudWatch", "SNS"],
         tags: ["Proyectos Profesionales"],
         plataforma: "AWS",
-        github: "https://github.com/SebastiaGB/Iot-Observability-Platform.git",
+        github: "https://github.com/SebastiaGB/AWS-IoT-Observability-Platform.git",
         demo: null
       }
 ];
